@@ -1,0 +1,123 @@
+/* Artefact pages added for the Meridian Logistics journeys: business case, TDA blueprint pack, regulatory traceability,
+   release plan, observability dashboard, tests and verification. Loaded after app.css; every class is prefixed ar-.
+   Amber is used only where a person must act (a service needing TDA approval, an open traceability clause);
+   brand red is not used for state. */
+
+.doc.ar-wide { max-width: 1080px; }
+.doc .stats dd { overflow-wrap: anywhere; }
+.doc .stats dd .ar-sm { font-size: 13px; font-weight: 500; }
+.doc .ar-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--text-2); }
+
+/* Wide tables scroll inside a hairline frame instead of widening the page. */
+.ar-wrap { margin: 10px 0; }
+.doc .ar-wrap table { margin: 0; }
+.doc .ar-wrap th, .doc .ar-wrap td { border-width: 0 0 1px; overflow-wrap: break-word; }
+.doc .ar-wrap td.mono, .doc .ar-wrap .mono { overflow-wrap: anywhere; }
+.doc .ar-wrap tr:last-child td { border-bottom: 0; }
+.doc .ar-wrap th { position: static; white-space: nowrap; }
+.doc th.num, .doc td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.doc tr.ar-total td { font-weight: 600; background: var(--bg-2); }
+
+.ar-callout { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg-2); font-size: 13.5px; }
+.ar-callout svg.i { margin-top: 2px; color: var(--text-3); }
+.ar-callout .sub { display: block; margin-top: 2px; font-size: var(--fs-sm); color: var(--text-2); }
+.ar-callout.gate { border-color: var(--gate-line); background: var(--gate-bg); }
+.ar-callout.gate svg.i { color: var(--gate); }
+.ar-callout.gate .sub { color: #7a4a12; }
+.ar-callout.ok { border-color: var(--ok-line); background: var(--ok-bg); }
+.ar-callout.ok svg.i { color: var(--ok); }
+
+.ar-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; margin: 10px 0; background: #fff; }
+.ar-two > div { padding: 12px 16px; min-width: 0; }
+.ar-two > div + div { border-left: 1px solid var(--line); }
+.ar-two h4 { font-size: var(--fs-sm); color: var(--text-2); margin-bottom: 6px; }
+.doc .ar-two ul, .doc .ar-two ol { margin: 0; font-size: 13px; }
+
+.doc .kv.ar-kv { grid-template-columns: minmax(150px, 34%) minmax(0, 1fr); margin: 8px 0; }
+.ar-people { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+
+/* TDA architecture lanes */
+.ar-arch { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: #fff; margin: 10px 0 6px; }
+.ar-lane { display: grid; grid-template-columns: 150px minmax(0, 1fr); border-top: 1px solid var(--line); }
+.ar-lane:first-child { border-top: 0; }
+.ar-lane-h { padding: 12px 14px; background: var(--bg-2); border-right: 1px solid var(--line); font-size: var(--fs-sm); font-weight: 600; color: var(--text-2); }
+.ar-lane-b { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 14px; }
+.ar-node { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 5px 11px; border: 1px solid var(--line-2); border-radius: var(--r); background: #fff; font-size: 13px; }
+.ar-node small { font-size: 11px; font-weight: 600; color: var(--text-3); }
+.ar-node.changed { background: var(--accent-bg); border-color: var(--accent-line); }
+.ar-node.changed small { color: var(--accent-2); }
+.ar-node.new { background: var(--gate-bg); border-color: var(--gate-line); }
+.ar-node.new small { color: var(--gate); }
+.doc .ar-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 6px 0 12px; font-size: var(--fs-xs); color: var(--text-3); }
+.ar-legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -2px; border: 1px solid var(--line-2); border-radius: 3px; background: #fff; }
+.ar-legend i.changed { background: var(--accent-bg); border-color: var(--accent-line); }
+.ar-legend i.new { background: var(--gate-bg); border-color: var(--gate-line); }
+.ar-svcname { display: inline-flex; align-items: center; gap: 7px; }
+
+/* One block per service or clause: a bordered list, so nothing needs a horizontal scroll. */
+.ar-list { margin: 10px 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff; overflow: hidden; }
+.ar-item { padding: 10px 14px; border-top: 1px solid var(--line); min-width: 0; }
+.ar-item:first-child { border-top: 0; }
+.ar-item-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.ar-item-r { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ar-item-r small { font-size: var(--fs-xs); font-weight: 400; color: var(--text-3); }
+.doc .ar-item p.ar-item-s { margin: 4px 0 0; font-size: 13px; line-height: 1.5; overflow-wrap: break-word; }
+.doc ul.ar-bul { margin: 4px 0 0; padding-left: 18px; font-size: 12.5px; line-height: 1.45; color: var(--text-2); }
+.doc ul.ar-bul li { margin: 1px 0; }
+.ar-item-total { background: var(--bg-2); font-weight: 600; }
+.ar-item-total .ar-item-h > span:first-child { flex: 1; min-width: 0; }
+.ar-clause { min-width: 0; font-weight: 500; overflow-wrap: break-word; }
+.ar-dl { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 10px; margin: 6px 0 0; font-size: 12.5px; }
+.ar-dl dt { color: var(--text-3); }
+.ar-dl dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.ar-item.ar-open { background: var(--gate-bg); }
+.ar-item.ar-closed { background: var(--bg-2); }
+.doc ul.ar-plain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; }
+.doc ul.ar-plain.ar-paths { gap: 2px; font-size: 11.5px; line-height: 1.4; }
+.doc ul.ar-plain li { margin: 0; }
+.ar-sign { display: flex; align-items: center; gap: 10px; }
+
+/* Release plan */
+.ar-pipe { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 10px 0; }
+.ar-env { flex: 1 1 260px; min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff; }
+.ar-env h4 { display: flex; align-items: center; gap: 8px; font-size: var(--fs-md); }
+.doc .ar-env p { margin: 6px 0; font-size: 13px; }
+.doc .ar-env ul { margin: 6px 0 0; font-size: 13px; }
+.ar-arrow { display: flex; align-items: center; color: var(--text-3); }
+
+.ar-ro { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 10px 0; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: #fff; }
+.ar-ro > div { min-width: 0; padding: 12px 14px; border-left: 1px solid var(--line); }
+.ar-ro > div:first-child { border-left: 0; }
+.ar-ro-h { display: flex; align-items: center; gap: 8px; }
+.ar-pct { font-size: var(--fs-xl); font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.ar-ro-d { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 10px; margin: 8px 0 0; font-size: 12.5px; }
+.ar-ro-d dt { color: var(--text-3); }
+.ar-ro-d dd { margin: 0; overflow-wrap: anywhere; }
+
+/* Observability workbook preview: layout only, never live data */
+.ar-wb { margin: 10px 0; padding: 12px 14px 14px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg-2); }
+.doc .ar-wb > p { margin: 0 0 10px; font-size: var(--fs-sm); }
+.ar-wb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.ar-panel { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r); background: #fff; }
+.ar-pt { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ar-pt b { font-size: 13px; font-weight: 600; }
+.ar-ps { font-size: 11px; color: var(--text-3); overflow-wrap: anywhere; }
+.ar-sk-stat { font-size: 26px; font-weight: 600; line-height: 1.2; color: var(--line-2); }
+.ar-sk-chart { display: flex; align-items: flex-end; gap: 3px; height: 56px; }
+.ar-sk-chart i { flex: 1; border-radius: 2px 2px 0 0; background: var(--bg-3); }
+.ar-sk-table i { display: block; height: 8px; margin: 8px 0; border-radius: 4px; background: var(--bg-3); }
+
+@media (min-width: 700px) {
+  .ar-panel.chart, .ar-panel.table { grid-column: span 2; }
+}
+@media (max-width: 760px) {
+  .ar-two { grid-template-columns: minmax(0, 1fr); }
+  .ar-two > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .ar-lane { grid-template-columns: minmax(0, 1fr); }
+  .ar-lane-h { border-right: 0; border-bottom: 1px solid var(--line); padding: 8px 14px; }
+  .ar-ro { grid-auto-flow: row; }
+  .ar-ro > div { border-left: 0; border-top: 1px solid var(--line); }
+  .ar-ro > div:first-child { border-top: 0; }
+  .ar-arrow { display: none; }
+  .doc .kv.ar-kv { grid-template-columns: minmax(0, 1fr); }
+}

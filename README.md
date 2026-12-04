@@ -154,10 +154,10 @@ The portal includes a built-in **`Demo guide`** drawer in the topbar with 1-clic
 
 This repository is marked as a **GitHub Template** — click **Use this template** to create your own customer-branded version in minutes:
 
-1. **Brand colours:** Edit `--brand`, `--brand-hover`, `--brand-deep`, `--brand-bg`, and `--brand-line` in `:root` (light mode) and `[data-mode="dark"]` (dark mode) at the top of `app-enhance.css`.
-2. **Logo & product name:** Replace `assets/brand-logo.svg`, update the sidebar `.brand` block and `document.title` in `app.js`, and update `<title>` and the favicon in `index.html`.
-3. **Domain, projects & personas:** Edit `data.js` (people, projects, agents, Azure Boards backlog, market signals) and `data-live.js` (deployed services, telemetry, and cost/token baselines).
-4. **Custom end-to-end journeys:** Duplicate or adapt `scenarios-customs.js` (pure software) or `scenarios-export.js` (AI agent) and register your pack via `window.AF_DATA.registerPack(pack)`.
+1. **Brand colours:** Edit `--brand`, `--brand-hover`, `--brand-deep`, `--brand-bg`, and `--brand-line` in `:root` (light mode) and `[data-mode="dark"]` (dark mode) at the top of `src/css/app-enhance.css`.
+2. **Logo & product name:** Replace `assets/brand-logo.svg`, update the sidebar `.brand` block and `document.title` in `src/js/app.js`, and update `<title>` and the favicon in `index.html`.
+3. **Domain, projects & personas:** Edit `src/js/data.js` (people, projects, agents, Azure Boards backlog, market signals) and `src/js/data-live.js` (deployed services, telemetry, and cost/token baselines).
+4. **Custom end-to-end journeys:** Duplicate or adapt `src/js/scenarios-customs.js` (pure software) or `src/js/scenarios-export.js` (AI agent) and register your pack via `window.AF_DATA.registerPack(pack)`.
 
 ### Sharing & deployment options
 - **Local / offline:** Double-click `index.html` in Edge or Chrome.

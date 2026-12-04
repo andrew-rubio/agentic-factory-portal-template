@@ -102,7 +102,7 @@ The prototype is light theme only, by product decision.
 ## Colors
 
 - **Neutrals**: white working surfaces, with a warm sunken grey (`surface-sunken`) for the sidebar, table heads and inspector panels. Hairlines (`hairline`) divide; the stronger hairline outlines controls.
-- **Brand accent** (`--brand` `#0f5c6e`, `--brand-deep` `#0b4857`, `--brand-bg` `#eef6f8`): this template uses a neutral slate-teal accent for primary buttons, links, focus rings, selected rows and the active tab underline, paired with the geometric logo (`assets/brand-logo.svg`) top left. Swap `--brand*` tokens in `app.css` and replace `assets/brand-logo.svg` to rebrand for another organisation. State colours below are unchanged, so the brand colour never conflicts with running, gate, approve or reject states.
+- **Brand accent** (`--brand` `#0f5c6e`, `--brand-deep` `#0b4857`, `--brand-bg` `#eef6f8`): this template uses a neutral slate-teal accent for primary buttons, links, focus rings, selected rows and the active tab underline, paired with the geometric logo (`assets/brand-logo.svg`) top left. Swap `--brand*` tokens in `src/css/app-enhance.css` and replace `assets/brand-logo.svg` to rebrand for another organisation. State colours below are unchanged, so the brand colour never conflicts with running, gate, approve or reject states.
 - **Ink** (`ink`): headings and body emphasis. It is the only "loud" non-state neutral.
 - **Running blue** (`running-blue`): agent work in progress, links, focus rings and the current selection. Never used for decoration.
 - **Gate amber** (`gate-amber*`): reserved exclusively for "a human is needed": gate nodes, decision callouts, Inbox counts and waiting pills. If amber appears, someone has to act.

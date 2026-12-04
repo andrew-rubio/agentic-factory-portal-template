@@ -1,4 +1,4 @@
-FROM nginxinc/nginx-unprivileged:1.27-alpine
+FROM nginx/nginx-unprivileged:1.30.8-alpine
 
 # Static prototype: no build step. Runs as a non-root user and listens on 8080.
 COPY nginx.conf /etc/nginx/conf.d/default.conf

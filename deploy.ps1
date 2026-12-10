@@ -36,8 +36,13 @@ Write-Host '== Checking Azure CLI sign-in'
 $account = Invoke-Az account show --query '{name:name, id:id}' -o json | ConvertFrom-Json
 Write-Host "Subscription: $($account.name) ($($account.id))"
 
-Write-Host "== Resource group $ResourceGroup ($Location)"
-Invoke-Az group create --name $ResourceGroup --location $Location --only-show-errors | Out-Null
+$rgExists = (Invoke-Az group exists --name $ResourceGroup -o tsv)
+if ($rgExists -ne 'true') {
+  Write-Host "== Creating resource group $ResourceGroup ($Location)"
+  Invoke-Az group create --name $ResourceGroup --location $Location --only-show-errors | Out-Null
+} else {
+  Write-Host "== Reusing resource group $ResourceGroup"
+}
 
 $exists = $null
 try { $exists = & az staticwebapp show --name $AppName --resource-group $ResourceGroup --query name -o tsv 2>$null } catch { $exists = $null }

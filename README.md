@@ -162,9 +162,9 @@ This repository is marked as a **GitHub Template** — click **Use this template
 ### Sharing & deployment options
 - **Local / offline:** Double-click `index.html` in Edge or Chrome.
 - **GitHub Pages:** Enable Pages on `main` (`/`) in repository settings for an instant shareable URL.
-- **Azure Container Apps:** Ships with a non-root nginx `Dockerfile`, strict-CSP `nginx.conf`, and `deploy.ps1` (builds in Azure Container Registry via `az acr build` and pulls with managed identity — no local Docker required):
+- **Azure Static Web Apps:** Ships with `staticwebapp.config.json` (strict CSP headers) and `deploy.ps1` — fully managed static hosting with zero containers, Docker, ACR, or OS/NGINX patching:
   ```powershell
   az login
-  ./deploy.ps1 -AcrName <globally-unique-lowercase-name>   # optional: -ResourceGroup, -Location (default uksouth)
+  ./deploy.ps1   # optional: -AppName, -ResourceGroup, -Location (default westeurope), -Sku (Free|Standard)
   ```
-  The site is public by default; add Microsoft Entra sign-in in the Azure portal (*Container App → Authentication*) to restrict access to your organisation.
+  The site is public by default (Free tier); upgrade to Standard and configure Microsoft Entra ID rules in `staticwebapp.config.json` to restrict access to your organisation.

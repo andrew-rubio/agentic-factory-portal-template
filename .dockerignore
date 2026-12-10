@@ -1,4 +1,0 @@
-deploy.ps1
-.dockerignore
-docs/
-*.md

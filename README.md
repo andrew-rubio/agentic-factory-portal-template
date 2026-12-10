@@ -165,6 +165,6 @@ This repository is marked as a **GitHub Template** — click **Use this template
 - **Azure Static Web Apps:** Ships with `staticwebapp.config.json` (strict CSP headers) and `deploy.ps1` — fully managed static hosting with zero containers, Docker, ACR, or OS/NGINX patching:
   ```powershell
   az login
-  ./deploy.ps1   # optional: -AppName, -ResourceGroup, -Location (default westeurope), -Sku (Free|Standard)
+  ./deploy.ps1   # optional: -AppName, -ResourceGroup, -Location (default eastus2), -Sku (Free|Standard)
   ```
   The site is public by default (Free tier); upgrade to Standard and configure Microsoft Entra ID rules in `staticwebapp.config.json` to restrict access to your organisation.

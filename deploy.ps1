@@ -19,7 +19,7 @@
 param(
   [string]$AppName = 'swa-agentic-factory-portal',
   [string]$ResourceGroup = 'rg-agentic-factory-demo',
-  [string]$Location = 'westeurope',
+  [string]$Location = 'eastus2',
   [ValidateSet('Free', 'Standard')][string]$Sku = 'Free'
 )
 
@@ -35,6 +35,9 @@ function Invoke-Az {
 Write-Host '== Checking Azure CLI sign-in'
 $account = Invoke-Az account show --query '{name:name, id:id}' -o json | ConvertFrom-Json
 Write-Host "Subscription: $($account.name) ($($account.id))"
+
+Write-Host '== Ensuring Microsoft.Web resource provider is registered'
+Invoke-Az provider register --namespace Microsoft.Web --wait | Out-Null
 
 $rgExists = (Invoke-Az group exists --name $ResourceGroup -o tsv)
 if ($rgExists -ne 'true') {
